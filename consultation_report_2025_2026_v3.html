@@ -1,0 +1,521 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;min-height:700px;font-family:var(--font-sans);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sidebar{width:190px;flex-shrink:0;background:#1D4B6E;display:flex;flex-direction:column}
+.sb-logo{padding:1rem 1rem 0.75rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-logo h3{font-size:13px;font-weight:500;color:#fff;line-height:1.3}
+.sb-logo p{font-size:10px;color:rgba(255,255,255,.45);margin-top:3px}
+.sb-sec{padding:0.6rem 0}
+.sb-lbl{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.08em;text-transform:uppercase;padding:0 1rem;margin-bottom:4px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 1rem;cursor:pointer;color:rgba(255,255,255,.6);font-size:12px;transition:background .12s}
+.ni:hover{background:rgba(255,255,255,.08);color:#fff}
+.ni.active{background:rgba(255,255,255,.16);color:#fff;font-weight:500}
+.nd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.main{flex:1;min-width:0;overflow:auto;background:var(--color-background-secondary)}
+.pg{display:none;padding:1.25rem}
+.pg.active{display:block}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.psub{font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:1rem}
+.mc{border-radius:var(--border-radius-md);padding:12px;border-left:3px solid}
+.mc-lbl{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.mc-val{font-size:24px;font-weight:500;line-height:1}
+.mc-sub{font-size:10px;margin-top:3px}
+.mblue{background:#E6F1FB;border-color:#378ADD}.mblue .mc-lbl{color:#185FA5}.mblue .mc-val{color:#0C447C}.mblue .mc-sub{color:#378ADD}
+.mteal{background:#E1F5EE;border-color:#1D9E75}.mteal .mc-lbl{color:#0F6E56}.mteal .mc-val{color:#085041}.mteal .mc-sub{color:#1D9E75}
+.mamb{background:#FAEEDA;border-color:#EF9F27}.mamb .mc-lbl{color:#854F0B}.mamb .mc-val{color:#633806}.mamb .mc-sub{color:#BA7517}
+.mpur{background:#EEEDFE;border-color:#7F77DD}.mpur .mc-lbl{color:#534AB7}.mpur .mc-val{color:#3C3489}.mpur .mc-sub{color:#7F77DD}
+.mpnk{background:#FBEAF0;border-color:#D4537E}.mpnk .mc-lbl{color:#993556}.mpnk .mc-val{color:#72243E}.mpnk .mc-sub{color:#D4537E}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.cg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ch{position:relative;width:100%}
+.lg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:11px;color:var(--color-text-secondary)}
+.lg span{display:flex;align-items:center;gap:4px}
+.sw{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500}
+.bt{background:#E1F5EE;color:#0F6E56}
+.bb{background:#E6F1FB;color:#185FA5}
+.ba{background:#FAEEDA;color:#854F0B}
+.bc{background:#FAECE7;color:#993C1D}
+.bp{background:#EEEDFE;color:#534AB7}
+.bpk{background:#FBEAF0;color:#993556}
+.bgr{background:#F1EFE8;color:#5F5E5A}
+.bsrc-form{background:#E6F1FB;color:#185FA5}
+.bsrc-man{background:#F1EFE8;color:#5F5E5A}
+.fbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.fbar label{font-size:11px;color:var(--color-text-secondary)}
+select{font-size:12px;padding:4px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.twrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+th{text-align:left;padding:7px 8px;font-size:10px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);white-space:nowrap}
+td{padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.fb-row{display:flex;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.fb-row:last-child{border-bottom:none}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.stars{color:#EF9F27;font-size:12px}
+.empty{text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:12px}
+@media(max-width:520px){.mg{grid-template-columns:repeat(2,1fr)}.cg2{grid-template-columns:1fr}.app{flex-direction:column}.sidebar{width:100%}}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Academic consultation report 2025/2026 interactive dashboard</h2>
+
+<div class="app">
+<div class="sidebar">
+  <div class="sb-logo">
+    <h3>Consultation<br>Report</h3>
+    <p>Session 2025 / 2026</p>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Dashboard</div>
+    <div class="ni active" onclick="nav('overview',this)"><span class="nd" style="background:#378ADD"></span>Overview</div>
+    <div class="ni" onclick="nav('charts',this)"><span class="nd" style="background:#1D9E75"></span>Charts</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Records</div>
+    <div class="ni" onclick="nav('byclass',this)"><span class="nd" style="background:#7F77DD"></span>By class</div>
+    <div class="ni" onclick="nav('allrec',this)"><span class="nd" style="background:#EF9F27"></span>All records</div>
+    <div class="ni" onclick="nav('feedback',this)"><span class="nd" style="background:#D4537E"></span>Feedback</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Students</div>
+    <div class="ni" onclick="nav('students',this)"><span class="nd" style="background:#D85A30"></span>Student list</div>
+    <div class="ni" onclick="nav('summary',this)"><span class="nd" style="background:#639922"></span>Class summary</div>
+  </div>
+</div>
+
+<div class="main">
+
+<div id="pg-overview" class="pg active">
+  <div class="ptitle">Overview</div>
+  <div class="psub">Academic consultation — session 2025/2026, all classes</div>
+  <div class="mg" id="ov-metrics"></div>
+  <div class="cg2">
+    <div class="card">
+      <div class="ctitle">Sessions per class</div>
+      <div class="lg" id="lg-class"></div>
+      <div class="ch" style="height:190px"><canvas id="ch-class" role="img" aria-label="Sessions per class bar chart">Sessions per class.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Topic distribution</div>
+      <div class="lg" id="lg-topic"></div>
+      <div class="ch" style="height:190px"><canvas id="ch-topic" role="img" aria-label="Topic distribution doughnut">Topic counts.</canvas></div>
+    </div>
+  </div>
+  <div class="cg2">
+    <div class="card">
+      <div class="ctitle">Tutorial vs practical</div>
+      <div class="ch" style="height:120px"><canvas id="ch-type" role="img" aria-label="Tutorial vs practical bar">Type counts.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Sessions by date</div>
+      <div class="ch" style="height:120px"><canvas id="ch-date" role="img" aria-label="Sessions by date line chart">Date trend.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<div id="pg-charts" class="pg">
+  <div class="ptitle">Charts</div>
+  <div class="psub">Detailed visual breakdown of consultation activity</div>
+  <div class="card">
+    <div class="ctitle">Sessions per class — full comparison</div>
+    <div class="lg"><span><span class="sw" style="background:#378ADD"></span>Tutorial (F2T)</span><span><span class="sw" style="background:#D85A30"></span>Practical (F2P)</span></div>
+    <div class="ch" style="height:220px"><canvas id="ch-class2" role="img" aria-label="Detailed sessions per class">Class detail.</canvas></div>
+  </div>
+  <div class="cg2">
+    <div class="card">
+      <div class="ctitle">Sessions by month</div>
+      <div class="ch" style="height:160px"><canvas id="ch-month" role="img" aria-label="Monthly sessions">Monthly data.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Satisfaction ratings</div>
+      <div class="ch" style="height:160px"><canvas id="ch-sat" role="img" aria-label="Satisfaction distribution">Satisfaction data.</canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">Topic breakdown — horizontal</div>
+    <div class="ch" style="height:180px"><canvas id="ch-topicH" role="img" aria-label="Topic count horizontal bar">Topics.</canvas></div>
+  </div>
+</div>
+
+<div id="pg-byclass" class="pg">
+  <div class="ptitle">Records by class</div>
+  <div class="psub">Filter consultation records by class group</div>
+  <div class="fbar">
+    <label>Class:</label>
+    <select id="cf" onchange="renderClass()">
+      <option value="all">All classes</option>
+      <option value="F2T01A">F2T01A</option>
+      <option value="F2T01B">F2T01B</option>
+      <option value="F2T02A">F2T02A</option>
+      <option value="F2T02B">F2T02B</option>
+      <option value="F2P2A">F2P2A</option>
+      <option value="F2P2B">F2P2B</option>
+      <option value="F2P1A">F2P1A</option>
+      <option value="F2T3B">F2T3B (other)</option>
+    </select>
+    <span id="cf-count" style="font-size:11px;color:var(--color-text-secondary)"></span>
+  </div>
+  <div class="card"><div class="twrap"><div id="class-tbl"></div></div></div>
+</div>
+
+<div id="pg-allrec" class="pg">
+  <div class="ptitle">All records</div>
+  <div class="psub">Complete merged dataset — Google Form + manual records</div>
+  <div class="fbar">
+    <label>Topic:</label>
+    <select id="tf" onchange="renderAll()">
+      <option value="all">All topics</option>
+      <option value="array">Array</option>
+      <option value="method">Method</option>
+      <option value="java">Java Program</option>
+      <option value="loop">Looping</option>
+      <option value="control">Control Structure</option>
+      <option value="pspm">PSPM / Exam</option>
+      <option value="other">Other</option>
+    </select>
+    <label>Source:</label>
+    <select id="sf" onchange="renderAll()">
+      <option value="all">Both</option>
+      <option value="form">Form</option>
+      <option value="manual">Manual</option>
+    </select>
+    <label>Type:</label>
+    <select id="ctf" onchange="renderAll()">
+      <option value="all">All</option>
+      <option value="T">Tutorial</option>
+      <option value="P">Practical</option>
+    </select>
+    <span id="ar-count" style="font-size:11px;color:var(--color-text-secondary)"></span>
+  </div>
+  <div class="card"><div class="twrap"><div id="all-tbl"></div></div></div>
+</div>
+
+<div id="pg-feedback" class="pg">
+  <div class="ptitle">Student feedback</div>
+  <div class="psub">Satisfaction responses from Google Form submissions</div>
+  <div class="mg" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="mc mteal"><div class="mc-lbl">Very satisfied</div><div class="mc-val" id="fb-vs">—</div><div class="mc-sub">responses</div></div>
+    <div class="mc mblue"><div class="mc-lbl">Satisfied / Motivated</div><div class="mc-val" id="fb-sm">—</div><div class="mc-sub">responses</div></div>
+    <div class="mc mpur"><div class="mc-lbl">Total form responses</div><div class="mc-val" id="fb-tot">—</div><div class="mc-sub">students</div></div>
+  </div>
+  <div class="card"><div id="fb-list"></div></div>
+</div>
+
+<div id="pg-students" class="pg">
+  <div class="ptitle">Student list</div>
+  <div class="psub">All students who attended at least one consultation</div>
+  <div class="fbar">
+    <label>Sort by:</label>
+    <select id="sortf" onchange="renderStudents()">
+      <option value="name">Name A–Z</option>
+      <option value="count">Most sessions</option>
+      <option value="cls">Class</option>
+    </select>
+    <span id="st-count" style="font-size:11px;color:var(--color-text-secondary)"></span>
+  </div>
+  <div class="card"><div class="twrap"><div id="st-tbl"></div></div></div>
+</div>
+
+<div id="pg-summary" class="pg">
+  <div class="ptitle">Class summary</div>
+  <div class="psub">Consultation statistics broken down by class</div>
+  <div id="cls-summary-cards"></div>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const NC=c=>{if(!c)return c;c=c.trim();const m={'F2T2A':'F2T02A','F2T2B':'F2T02B','F2T1A':'F2T01A','F2T1B':'F2T01B'};return m[c]||c};
+const NT=t=>{
+  t=(t||'').toLowerCase();
+  if(t.includes('pspm')||t.includes('pre pspm')||t.includes('exam'))return'PSPM / Exam prep';
+  if(t.includes('4.6')||t.includes('java program'))return'Java Program (4.6)';
+  if(t.includes('4.5')||t.includes('method'))return'Method (4.5)';
+  if(t.includes('array')||t.includes('4.4'))return'Array (4.4)';
+  if(t.includes('loop'))return'Looping';
+  if(t.includes('4.3')||t.includes('control'))return'Control Structure (4.3)';
+  if(t.includes('4.2')||t.includes('identifier'))return'Identifier/DataType (4.2)';
+  if(t.includes('4.1')||t.includes('introduction to java'))return'Intro Java (4.1)';
+  if(t.includes('3.0')||t.includes('design'))return'Design solution (3.0)';
+  if(t.includes('1.')||t.includes('introduction to prog'))return'Intro Programming';
+  if(t.includes('multiple')||t.includes(','))return'Multiple topics';
+  return t||'General';
+};
+const TG=t=>{
+  const tl=(t||'').toLowerCase();
+  if(tl.includes('pspm')||tl.includes('pre pspm'))return'pspm';
+  if(tl.includes('java program')||tl.includes('4.6'))return'java';
+  if(tl.includes('method')||tl.includes('4.5'))return'method';
+  if(tl.includes('array')||tl.includes('4.4'))return'array';
+  if(tl.includes('loop'))return'loop';
+  if(tl.includes('control')||tl.includes('4.3'))return'control';
+  return'other';
+};
+
+const FORM=[
+  {n:'Che Muhammad Farish bin Che Ruslan',m:'MS2413270520',c:'F2T3B',t:'4.4 Array',d:'3/5/2026',ts:'10:20 AM',te:'10:50 AM',fb:'Very Satisfied',src:'form'},
+  {n:'Muhammad Aiman Haris bin Isam',m:'MS2413172400',c:'F2T01B',t:'4.6 Java Program',d:'3/5/2026',ts:'12:25 PM',te:'1:20 PM',fb:'Satisfied, Motivated',src:'form'},
+  {n:'Nur Nafisah Hanis binti Mohd Nizam',m:'MS2413172271',c:'F2T02A',t:'4.3 Use of Control Structure',d:'3/13/2026',ts:'11:00 AM',te:'1:00 PM',fb:'Motivated',src:'form'},
+  {n:'Muhammad Alif Izzuddin bin Shahidan',m:'MS2413172275',c:'F2T02A',t:'3.0 Design a solution',d:'3/13/2026',ts:'11:00 AM',te:'12:41 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Mohamad Zuhilmy Suhaimi bin Ahmad Suraini',m:'MS2413370381',c:'F2T01A',t:'4.4 Array',d:'4/23/2026',ts:'3:00 PM',te:'4:10 PM',fb:'Very Satisfied, Encouraged, Motivated',src:'form'},
+  {n:'Muhammad Aqil Hakimi bin Razizainal',m:'MS2413370288',c:'F2T02A',t:'4.4 Array',d:'4/24/2026',ts:'11:00 AM',te:'12:00 PM',fb:'Motivated',src:'form'},
+  {n:'Muhammad Alif Izzuddin bin Shahidan',m:'MS2413172275',c:'F2T02A',t:'4.4 Array',d:'4/24/2026',ts:'11:00 AM',te:'12:17 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Adam Haziq Haqiemi bin Azmi',m:'MS2413270567',c:'F2T02A',t:'4.4 Array',d:'4/24/2026',ts:'11:00 AM',te:'12:00 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Nur Nafisah Hanis binti Mohd Nizam',m:'MS2413172271',c:'F2T02A',t:'Multiple topics (full revision)',d:'4/24/2026',ts:'11:00 AM',te:'1:00 PM',fb:'Very Satisfied, Satisfied, Encouraged, Motivated',src:'form'},
+  {n:'Muhammad Kamilhakimi bin Sahril',m:'MS2413172787',c:'F2T02A',t:'4.4 Array',d:'4/27/2026',ts:'10:00 AM',te:'12:23 PM',fb:'Very Satisfied, Satisfied, Encouraged, Motivated',src:'form'},
+  {n:'Nur Annisa binti Abdul Hafiz',m:'MS2413172068',c:'F2T02B',t:'Multiple topics (4.1–4.6)',d:'4/27/2026',ts:'2:30 PM',te:'4:30 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Nur Hafizah Syazwana binti Hishammudin',m:'MS2413172651',c:'F2T02B',t:'4.5 Method, 4.6 Java Program',d:'4/27/2026',ts:'3:15 PM',te:'4:11 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Nur Aizatul Batrisya binti Mat Yuna',m:'MS2413172673',c:'F2T01B',t:'4.5 Method',d:'4/27/2026',ts:'2:30 PM',te:'4:20 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Ifty Irdina binti Nor Azmean',m:'MS2413172391',c:'F2T01A',t:'PSPM consult',d:'4/27/2026',ts:'2:30 PM',te:'4:30 PM',fb:'Very Satisfied, Satisfied, Encouraged, Motivated',src:'form'},
+  {n:'Najla Nazihah binti Kamarul Azuar',m:'MS2413172435',c:'F2T02A',t:'4.6 Java Program',d:'4/28/2026',ts:'8:30 AM',te:'11:00 AM',fb:'Motivated',src:'form'},
+  {n:'Nur Aina Syafiqah binti Ahmad',m:'MS2418175329',c:'F2T01A',t:'4.4 Array, 4.5 Method, 4.6 Java Program',d:'4/28/2026',ts:'9:00 AM',te:'11:00 AM',fb:'Very Satisfied',src:'form'},
+  {n:'Siti Deena binti Meor Shariman',m:'MS2413172126',c:'F2T02B',t:'4.6 Java Program',d:'4/28/2026',ts:'9:00 AM',te:'11:00 AM',fb:'Encouraged, Motivated',src:'form'},
+  {n:'Rasya Aleya binti Kasa',m:'MS2413270606',c:'F2T01A',t:'4.4 Array',d:'4/28/2026',ts:'9:00 AM',te:'11:00 AM',fb:'Motivated',src:'form'},
+  {n:'Siti Deena binti Meor Shariman',m:'MS2413172126',c:'F2T02B',t:'4.5 Method',d:'4/28/2026',ts:'9:00 AM',te:'11:00 AM',fb:'Very Satisfied, Encouraged',src:'form'},
+  {n:'Siti Zaharah binti Zulkifli',m:'MS2413370329',c:'F2T02A',t:'4.5 Method, 4.6 Java Program',d:'4/28/2026',ts:'8:30 AM',te:'11:15 AM',fb:'Very Satisfied, Motivated',src:'form'},
+  {n:'Megat Muhammad Irfan bin Megat Muhammad',m:'MS2413172845',c:'F2T01B',t:'4.4 Array',d:'4/28/2026',ts:'11:00 AM',te:'1:00 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Muhammad Aiman Haris bin Isam',m:'MS2413172400',c:'F2T01B',t:'4.4 Array',d:'4/28/2026',ts:'11:00 AM',te:'12:40 PM',fb:'Motivated',src:'form'},
+  {n:'Muhammad Kamilhakimi bin Sahril',m:'MS2413172787',c:'F2T02A',t:'4.1 Intro Java, 4.4 Array, 4.5 Method',d:'4/28/2026',ts:'2:30 PM',te:'4:11 PM',fb:'Very Satisfied, Satisfied, Encouraged, Motivated',src:'form'},
+  {n:'Muhammad Aiman Haris bin Isam',m:'MS2413172400',c:'F2T01B',t:'4.4 Array',d:'4/28/2026',ts:'11:20 AM',te:'12:40 PM',fb:'Motivated',src:'form'},
+  {n:'Nur Aizatul Batrisya binti Mat Yuna',m:'MS2413172673',c:'F2T01B',t:'4.5 Method',d:'4/28/2026',ts:'2:30 PM',te:'4:19 PM',fb:'Very Satisfied',src:'form'},
+  {n:'Nur Zalia Syazani binti Rosli',m:'MS2413172690',c:'F2T01B',t:'4.4 Array, 4.5 Method, pre pspm',d:'4/28/2026',ts:'9:00 AM',te:'11:00 AM',fb:'Very Satisfied, Satisfied, Encouraged, Motivated',src:'form'},
+];
+const MANUAL=[
+  {n:'Muhammad Hakimi bin Muhamad Pazil',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'3:15 PM',te:'3:50 PM',fb:'',src:'manual'},
+  {n:'Nur Hafizah Syazwana binti Hishammudin',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'3:15 PM',te:'3:50 PM',fb:'',src:'manual'},
+  {n:'Siti Deena binti Meor Shariman',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'3:15 PM',te:'3:50 PM',fb:'',src:'manual'},
+  {n:'Airell Haffizy bin Abdullah',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'3:15 PM',te:'3:50 PM',fb:'',src:'manual'},
+  {n:'Muhammad Izzuddin bin Imin',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'3:50 PM',te:'4:25 PM',fb:'',src:'manual'},
+  {n:'Nurul Dinie binti Mohamad Asri',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'3:50 PM',te:'4:25 PM',fb:'',src:'manual'},
+  {n:'Muhammad Irfan Muhamad Alwi',m:'',c:'F2P2B',t:'Assignment Array',d:'12/2/2026',ts:'4:25 PM',te:'4:45 PM',fb:'',src:'manual'},
+  {n:'Muhammad Alif Izzuddin bin Shahidan',m:'',c:'F2P2A',t:'Assignment Array',d:'25/2/2026',ts:'8:00 AM',te:'8:30 AM',fb:'',src:'manual'},
+  {n:'Alif Ikhwan bin Zamri',m:'',c:'F2P2A',t:'Assignment Array',d:'25/2/2026',ts:'8:00 AM',te:'8:30 AM',fb:'',src:'manual'},
+  {n:'Muhammad Aqil Hakimi bin Razizainal',m:'',c:'F2P2A',t:'Assignment Array',d:'25/2/2026',ts:'8:00 AM',te:'8:30 AM',fb:'',src:'manual'},
+  {n:'Siti Zaharah binti Zulkifli',m:'',c:'F2P2A',t:'Assignment Array',d:'25/2/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Nurul Manieha binti Muhammad',m:'',c:'F2P2A',t:'Assignment Array',d:'25/2/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Muhammad Irfan Muhamad Alwi',m:'',c:'F2P2B',t:'Assignment Array',d:'25/2/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Nurul Manieha binti Muhammad',m:'',c:'F2T02A',t:'Assignment Array',d:'4/3/2026',ts:'8:05 AM',te:'8:20 AM',fb:'',src:'manual'},
+  {n:'Muhammad Izzuddin bin Imin',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:05 AM',te:'8:20 AM',fb:'',src:'manual'},
+  {n:'Siti Deena binti Meor Shariman',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:05 AM',te:'8:20 AM',fb:'',src:'manual'},
+  {n:'Nurul Dinie binti Mohamad Asri',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:05 AM',te:'8:20 AM',fb:'',src:'manual'},
+  {n:'Nur Hafizah Syazwana binti Hishammudin',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Airell Haffizy bin Abdullah',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Muhammad Hakimi bin Muhamad Pazil',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Adib Ilham bin Firzal',m:'',c:'F2T02B',t:'Assignment Array',d:'4/3/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Muhammad Alif Izzuddin bin Shahidan',m:'',c:'F2T02A',t:'Assignment Array',d:'4/3/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Alif Ikhwan bin Zamri',m:'',c:'F2T02A',t:'Assignment Array',d:'4/3/2026',ts:'8:30 AM',te:'8:50 AM',fb:'',src:'manual'},
+  {n:'Izzati binti Mukhalip',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Nur Fariesha binti Abu Zaz',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Muhammad Haikal Hakimi bin Mohammad Fauzi',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Ain Syuhada binti Mahfudz',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Muhammad Tuah Haziq bin Adam',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Mohd Haziq Hilman bin Mohd Hadzli',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Muhammad Amin Taqiuddin bin Arshad',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Rasya Aleya binti Kasa',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Nur Amalina binti Zakaria',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Nur Aina Syafiqah binti Ahmad',m:'',c:'F2T01A',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Muhammad Farhan bin Jefri',m:'',c:'F2T01B',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Megat Muhammad Irfan bin Megat Muhammad',m:'',c:'F2T01B',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Nurain Annisa binti Mohamad Najib',m:'',c:'F2T01B',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Nur Aqmieliayana Ezatie binti Zainordin',m:'',c:'F2T01B',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Muhammad Aidil Fahmi bin Karniza',m:'',c:'F2T01B',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Ahmad Haziq bin Mahzumi',m:'',c:'F2T01B',t:'Assignment Array',d:'4/3/2026',ts:'1:00 PM',te:'1:30 PM',fb:'',src:'manual'},
+  {n:'Siti Deena binti Meor Shariman',m:'',c:'F2P2B',t:'Looping',d:'5/3/2026',ts:'4:20 PM',te:'5:00 PM',fb:'',src:'manual'},
+  {n:'Airell Haffizy bin Abdullah',m:'',c:'F2P2B',t:'Looping',d:'5/3/2026',ts:'4:20 PM',te:'5:00 PM',fb:'',src:'manual'},
+  {n:'Muhammad Izzuddin bin Imin',m:'',c:'F2P2B',t:'Looping',d:'5/3/2026',ts:'4:20 PM',te:'5:00 PM',fb:'',src:'manual'},
+  {n:'Nur Aqmieliayana Ezatie binti Zainordin',m:'',c:'F2T01B',t:'Looping',d:'5/3/2026',ts:'4:20 PM',te:'5:00 PM',fb:'',src:'manual'},
+  {n:'Muhammad Aidil Fahmi bin Karniza',m:'',c:'F2T01B',t:'Looping',d:'5/3/2026',ts:'4:20 PM',te:'5:00 PM',fb:'',src:'manual'},
+  {n:'Muhammad Irfan Muhamad Alwi',m:'',c:'F2P2B',t:'Assignment Array',d:'5/3/2026',ts:'9:00 AM',te:'9:15 AM',fb:'',src:'manual'},
+  {n:'Muhammad Aqil Hakimi bin Razizainal',m:'',c:'F2P1A',t:'Assignment Array',d:'5/3/2026',ts:'10:55 AM',te:'11:10 AM',fb:'',src:'manual'},
+  {n:'Muhammad Amin Taqiuddin bin Arshad',m:'',c:'F2P1A',t:'Looping',d:'14/3/2026',ts:'10:00 AM',te:'11:00 AM',fb:'',src:'manual'},
+  {n:'Nur Aina Syafiqah binti Ahmad',m:'MS2418175329',c:'F2P1A',t:'Looping',d:'14/3/2026',ts:'10:00 AM',te:'11:00 AM',fb:'',src:'manual'},
+];
+
+const recs=[...FORM,...MANUAL].map(r=>({...r,c:NC(r.c),tn:NT(r.t),tg:TG(r.t)}));
+const total=recs.length;
+const uStud=new Set(recs.map(r=>r.n.toLowerCase())).size;
+const uDates=new Set(recs.map(r=>r.d)).size;
+
+const clsCt={};recs.forEach(r=>clsCt[r.c]=(clsCt[r.c]||0)+1);
+const topCt={};recs.forEach(r=>topCt[r.tn]=(topCt[r.tn]||0)+1);
+const tutCt=recs.filter(r=>r.c.startsWith('F2T')).length;
+const prcCt=recs.filter(r=>r.c.startsWith('F2P')).length;
+const formCt=recs.filter(r=>r.src==='form').length;
+const manCt=recs.filter(r=>r.src==='manual').length;
+
+const fbRecs=recs.filter(r=>r.fb);
+const vsCt=fbRecs.filter(r=>r.fb.toLowerCase().includes('very satisfied')).length;
+const smCt=fbRecs.filter(r=>!r.fb.toLowerCase().includes('very satisfied')&&(r.fb.toLowerCase().includes('satisfied')||r.fb.toLowerCase().includes('motivated'))).length;
+
+document.getElementById('ov-metrics').innerHTML=`
+<div class="mc mblue"><div class="mc-lbl">Total sessions</div><div class="mc-val">${total}</div><div class="mc-sub">all records</div></div>
+<div class="mc mteal"><div class="mc-lbl">Unique students</div><div class="mc-val">${uStud}</div><div class="mc-sub">seen at least once</div></div>
+<div class="mc mamb"><div class="mc-lbl">Session dates</div><div class="mc-val">${uDates}</div><div class="mc-sub">consultation days</div></div>
+<div class="mc mpur"><div class="mc-lbl">Form responses</div><div class="mc-val">${formCt}</div><div class="mc-sub">${manCt} manual records</div></div>`;
+
+document.getElementById('fb-vs').textContent=vsCt;
+document.getElementById('fb-sm').textContent=smCt;
+document.getElementById('fb-tot').textContent=fbRecs.length;
+
+const clsLabels=Object.keys(clsCt).sort();
+const clsVals=clsLabels.map(c=>clsCt[c]);
+const clsColors=clsLabels.map(c=>c.startsWith('F2T')?'#378ADD':'#D85A30');
+
+const lgClass=document.getElementById('lg-class');
+lgClass.innerHTML='<span><span class="sw" style="background:#378ADD"></span>Tutorial (F2T)</span><span><span class="sw" style="background:#D85A30"></span>Practical (F2P)</span>';
+
+new Chart(document.getElementById('ch-class'),{type:'bar',data:{labels:clsLabels,datasets:[{data:clsVals,backgroundColor:clsColors,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{beginAtZero:true,ticks:{stepSize:2,font:{size:9}}}}}});
+
+const topSorted=Object.entries(topCt).sort((a,b)=>b[1]-a[1]).slice(0,6);
+const topColors=['#1D9E75','#378ADD','#7F77DD','#EF9F27','#D85A30','#D4537E'];
+const lgTopic=document.getElementById('lg-topic');
+lgTopic.innerHTML=topSorted.map((t,i)=>`<span><span class="sw" style="background:${topColors[i]}"></span>${t[0].split('(')[0].trim()} ${t[1]}</span>`).join('');
+new Chart(document.getElementById('ch-topic'),{type:'doughnut',data:{labels:topSorted.map(t=>t[0]),datasets:[{data:topSorted.map(t=>t[1]),backgroundColor:topColors,borderWidth:1,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+new Chart(document.getElementById('ch-type'),{type:'bar',data:{labels:['Tutorial (F2T)','Practical (F2P)'],datasets:[{data:[tutCt,prcCt],backgroundColor:['#378ADD','#D85A30'],borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{font:{size:9}}},y:{ticks:{font:{size:9}}}}}});
+
+const dateCt={};
+recs.forEach(r=>dateCt[r.d]=(dateCt[r.d]||0)+1);
+const sortedDates=Object.keys(dateCt).sort((a,b)=>{
+  const pa=a.split('/'),pb=b.split('/');
+  const da=new Date(parseInt(pa[pa.length-1]),parseInt(pa[0])-1,parseInt(pa[1]||pa[0]));
+  const db=new Date(parseInt(pb[pb.length-1]),parseInt(pb[0])-1,parseInt(pb[1]||pb[0]));
+  return da-db;
+});
+new Chart(document.getElementById('ch-date'),{type:'line',data:{labels:sortedDates.map(d=>{const p=d.split('/');return p[0]+'/'+p[1]}),datasets:[{data:sortedDates.map(d=>dateCt[d]),borderColor:'#7F77DD',backgroundColor:'rgba(127,119,221,.1)',tension:.3,fill:true,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:8},maxRotation:45}},y:{beginAtZero:true,ticks:{font:{size:9}}}}}});
+
+new Chart(document.getElementById('ch-class2'),{type:'bar',data:{labels:clsLabels,datasets:[{data:clsVals,backgroundColor:clsColors,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true}}}});
+
+const months={'2':'Feb 2026','3':'Mar 2026','4':'Apr 2026'};
+const monCt={};
+recs.forEach(r=>{const m=r.d.split('/')[0];const key=months[m]||m;monCt[key]=(monCt[key]||0)+1;});
+const monKeys=Object.keys(monCt).sort((a,b)=>Object.values(months).indexOf(a)-Object.values(months).indexOf(b));
+new Chart(document.getElementById('ch-month'),{type:'bar',data:{labels:monKeys,datasets:[{data:monKeys.map(k=>monCt[k]),backgroundColor:['#534AB7','#1D9E75','#EF9F27'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+
+const satLabels=['Very Satisfied','Motivated','Satisfied','Encouraged'];
+const satCt={};
+fbRecs.forEach(r=>{satLabels.forEach(s=>{if(r.fb.toLowerCase().includes(s.toLowerCase()))satCt[s]=(satCt[s]||0)+1;});});
+new Chart(document.getElementById('ch-sat'),{type:'doughnut',data:{labels:Object.keys(satCt),datasets:[{data:Object.values(satCt),backgroundColor:['#1D9E75','#378ADD','#7F77DD','#EF9F27'],borderWidth:1,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:10},boxWidth:10}}}}});
+
+const topHsorted=Object.entries(topCt).sort((a,b)=>b[1]-a[1]);
+new Chart(document.getElementById('ch-topicH'),{type:'bar',data:{labels:topHsorted.map(t=>t[0]),datasets:[{data:topHsorted.map(t=>t[1]),backgroundColor:'#378ADD',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true},y:{ticks:{font:{size:9}}}}}});
+
+function nav(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+const clsBadge=c=>c.startsWith('F2T')?`<span class="badge bb">${c}</span>`:`<span class="badge bc">${c}</span>`;
+const topBadge=t=>{
+  if(t.includes('Array'))return`<span class="badge bt">${t}</span>`;
+  if(t.includes('Method'))return`<span class="badge bpk">${t}</span>`;
+  if(t.includes('Java'))return`<span class="badge ba">${t}</span>`;
+  if(t.includes('Looping'))return`<span class="badge bp">${t}</span>`;
+  if(t.includes('PSPM'))return`<span class="badge bc">${t}</span>`;
+  return`<span class="badge bgr">${t}</span>`;
+};
+const srcBadge=s=>s==='form'?`<span class="badge bsrc-form">Form</span>`:`<span class="badge bsrc-man">Manual</span>`;
+
+function renderClass(){
+  const f=document.getElementById('cf').value;
+  const rows=f==='all'?recs:recs.filter(r=>r.c===f);
+  document.getElementById('cf-count').textContent=rows.length+' records';
+  if(!rows.length){document.getElementById('class-tbl').innerHTML='<div class="empty">No records for this class.</div>';return;}
+  let h=`<table style="table-layout:fixed"><thead><tr><th style="width:30px">#</th><th style="width:40%">Name</th><th style="width:70px">Class</th><th style="width:30%">Topic</th><th style="width:70px">Date</th><th style="width:60px">Src</th></tr></thead><tbody>`;
+  rows.forEach((r,i)=>h+=`<tr><td>${i+1}</td><td title="${r.n}">${r.n}</td><td>${clsBadge(r.c)}</td><td>${topBadge(r.tn)}</td><td>${r.d}</td><td>${srcBadge(r.src)}</td></tr>`);
+  document.getElementById('class-tbl').innerHTML=h+'</tbody></table>';
+}
+
+function renderAll(){
+  const tf=document.getElementById('tf').value;
+  const sf=document.getElementById('sf').value;
+  const ct=document.getElementById('ctf').value;
+  let rows=recs;
+  if(tf!=='all')rows=rows.filter(r=>r.tg===tf||(tf==='other'&&!['array','method','java','loop','control','pspm'].includes(r.tg)));
+  if(sf!=='all')rows=rows.filter(r=>r.src===sf);
+  if(ct!=='all')rows=rows.filter(r=>ct==='T'?r.c.startsWith('F2T'):r.c.startsWith('F2P'));
+  document.getElementById('ar-count').textContent=rows.length+' of '+total+' records';
+  if(!rows.length){document.getElementById('all-tbl').innerHTML='<div class="empty">No records match.</div>';return;}
+  let h=`<table style="table-layout:fixed"><thead><tr><th style="width:28px">#</th><th style="width:38%">Name</th><th style="width:60px">Class</th><th style="width:28%">Topic</th><th style="width:65px">Date</th><th style="width:60px">Start</th><th style="width:55px">Src</th></tr></thead><tbody>`;
+  rows.forEach((r,i)=>h+=`<tr><td>${i+1}</td><td title="${r.n}">${r.n}</td><td>${clsBadge(r.c)}</td><td title="${r.tn}">${topBadge(r.tn)}</td><td>${r.d}</td><td>${r.ts}</td><td>${srcBadge(r.src)}</td></tr>`);
+  document.getElementById('all-tbl').innerHTML=h+'</tbody></table>';
+}
+
+function renderFeedback(){
+  const avBg=['#E6F1FB','#E1F5EE','#FAEEDA','#EEEDFE','#FBEAF0','#FAECE7'];
+  const avTx=['#185FA5','#0F6E56','#854F0B','#534AB7','#993556','#993C1D'];
+  let h='';
+  fbRecs.forEach((r,i)=>{
+    const ini=r.n.split(' ').filter(w=>w).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const vs=r.fb.toLowerCase().includes('very satisfied');
+    const enc=r.fb.toLowerCase().includes('encouraged');
+    const mot=r.fb.toLowerCase().includes('motivated');
+    const stars=vs?'★★★★★':mot||enc?'★★★★':'★★★';
+    h+=`<div class="fb-row"><div class="av" style="background:${avBg[i%6]};color:${avTx[i%6]}">${ini}</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.n}</div><div style="font-size:10px;color:var(--color-text-secondary);margin:1px 0">${r.c} &nbsp;·&nbsp; ${r.d} &nbsp;·&nbsp; ${r.tn}</div><div style="font-size:11px;color:var(--color-text-primary);margin-top:3px">${r.fb} <span class="stars">${stars}</span></div></div></div>`;
+  });
+  document.getElementById('fb-list').innerHTML=h||'<div class="empty">No feedback data.</div>';
+}
+
+function renderStudents(){
+  const sort=document.getElementById('sortf').value;
+  const map={};
+  recs.forEach(r=>{
+    const k=r.n.toLowerCase().trim();
+    if(!map[k])map[k]={name:r.n,cls:new Set(),topics:new Set(),count:0,hasFb:false};
+    map[k].cls.add(r.c);map[k].topics.add(r.tn);map[k].count++;
+    if(r.fb)map[k].hasFb=true;
+  });
+  let arr=Object.values(map);
+  if(sort==='name')arr.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort==='count')arr.sort((a,b)=>b.count-a.count);
+  else arr.sort((a,b)=>[...a.cls][0].localeCompare([...b.cls][0]));
+  document.getElementById('st-count').textContent=arr.length+' unique students';
+  let h=`<table style="table-layout:fixed"><thead><tr><th style="width:28px">#</th><th style="width:40%">Name</th><th style="width:80px">Class(es)</th><th style="width:28%">Topics</th><th style="width:50px">Sessions</th><th style="width:50px">Feedback</th></tr></thead><tbody>`;
+  arr.forEach((s,i)=>{
+    const cs=[...s.cls].map(c=>clsBadge(c)).join(' ');
+    const top=[...s.topics].slice(0,2).map(t=>topBadge(t)).join(' ');
+    const fb=s.hasFb?`<span class="badge bt">Yes</span>`:`<span class="badge bgr">No</span>`;
+    h+=`<tr><td>${i+1}</td><td title="${s.name}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</td><td>${cs}</td><td>${top}${s.topics.size>2?'<span style="font-size:10px;color:var(--color-text-secondary)"> +'+( s.topics.size-2)+'</span>':''}</td><td><span class="badge ${s.count>=3?'bt':s.count>=2?'bb':'bgr'}">${s.count}</span></td><td>${fb}</td></tr>`;
+  });
+  document.getElementById('st-tbl').innerHTML=h+'</tbody></table>';
+}
+
+function renderClassSummary(){
+  const classes=['F2T01A','F2T01B','F2T02A','F2T02B','F2P2A','F2P2B','F2P1A'];
+  const colors={F2T01A:'#378ADD',F2T01B:'#7F77DD',F2T02A:'#1D9E75',F2T02B:'#D4537E',F2P2A:'#EF9F27',F2P2B:'#D85A30',F2P1A:'#639922'};
+  const lightColors={F2T01A:'#E6F1FB',F2T01B:'#EEEDFE',F2T02A:'#E1F5EE',F2T02B:'#FBEAF0',F2P2A:'#FAEEDA',F2P2B:'#FAECE7',F2P1A:'#EAF3DE'};
+  let h='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">';
+  classes.forEach(cls=>{
+    const rows=recs.filter(r=>r.c===cls);
+    if(!rows.length)return;
+    const studs=new Set(rows.map(r=>r.n.toLowerCase())).size;
+    const topics=[...new Set(rows.map(r=>r.tn))];
+    const fbCount=rows.filter(r=>r.fb).length;
+    h+=`<div class="card" style="border-left:3px solid ${colors[cls]};border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <span style="font-size:14px;font-weight:500;color:${colors[cls]}">${cls}</span>
+        <span style="font-size:10px;color:var(--color-text-secondary)">${rows[0].c.startsWith('F2T')?'Tutorial':'Practical'}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px">
+        <div style="background:${lightColors[cls]};border-radius:6px;padding:6px;text-align:center"><div style="font-size:16px;font-weight:500;color:${colors[cls]}">${rows.length}</div><div style="font-size:9px;color:var(--color-text-secondary)">sessions</div></div>
+        <div style="background:${lightColors[cls]};border-radius:6px;padding:6px;text-align:center"><div style="font-size:16px;font-weight:500;color:${colors[cls]}">${studs}</div><div style="font-size:9px;color:var(--color-text-secondary)">students</div></div>
+        <div style="background:${lightColors[cls]};border-radius:6px;padding:6px;text-align:center"><div style="font-size:16px;font-weight:500;color:${colors[cls]}">${fbCount}</div><div style="font-size:9px;color:var(--color-text-secondary)">feedback</div></div>
+      </div>
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:4px">Topics consulted:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:3px">${topics.slice(0,4).map(t=>topBadge(t)).join('')}${topics.length>4?`<span style="font-size:9px;color:var(--color-text-secondary);align-self:center">+${topics.length-4} more</span>`:''}</div>
+    </div>`;
+  });
+  h+='</div>';
+  document.getElementById('cls-summary-cards').innerHTML=h;
+}
+
+renderClass();renderAll();renderFeedback();renderStudents();renderClassSummary();
+</script>
